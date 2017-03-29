@@ -10,3 +10,12 @@ Dependency classes
 * `AccessoryControl`
 * `httpClient`
 * ...
+
+# Refactoring Items:
+
+## Main layout (main.xml)
+**Problem**: Many small screen are defined in this layout which are named as fragment ex: powerOnFragment, passwordFragment, ... This makes a large file and it is hard to focus or find the correct part.
+
+**Suggestion**: move them into separated files.
+
+
