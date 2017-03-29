@@ -15,7 +15,7 @@ http://www.andreas-schrade.de/2015/02/16/android-tutorial-how-to-create-a-kiosk-
 **Example source:**
 https://github.com/andreasschrade/android-kiosk-mode
 
-# Screen spinning or Task locking ("Kiosk Mode" in Android Lollipop (and Marshmallow))
+# Screen spinning or Task locking ("Kiosk Mode" in Android Lollipop and Marshmallow)
 
 * Starting Kiosk Mode: just call `startLockTask()` in your Activity -> **low-security Kiosk Mode**, user can easily break-out by holding the Back and Overview keys simultaneously.
 * Install a “device owner” app. The device owner is a new, special kind of device administrator that can grant any app the right to put itself into a Kiosk Mode that the user can’t get out of. -> **high-security Kiosk Mode**
