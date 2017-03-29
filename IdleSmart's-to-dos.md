@@ -18,4 +18,7 @@ Dependency classes
 
 **Suggestion**: move them into separated files.
 
+## MainActivity.java
+**Problem**: There are many methods defined for sending data to the PBC (ex: sendVin - sendFleet - sendFeature - ...).
 
+**Suggestion**: Move them in their own class.
