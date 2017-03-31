@@ -22,3 +22,14 @@ Dependency classes
 **Problem**: There are many methods defined for sending data to the PBC (ex: sendVin - sendFleet - sendFeature - ...).
 
 **Suggestion**: Move them in their own class.
+
+## httpClient.java
+What done on this class are:
+* Get APK and CSC recent version
+* Check and update application (APK file)
+* Check and update gateway (firmware, CSC file - assumption)
+* Calling API to get data from server
+* Upload logs file to server
+* Update IdleSmart parameters (cabin temperature, battery, cold weather guard, ...) to server
+* Send activation request to server
+* Update installation state
