@@ -3,7 +3,7 @@ The HaMeR framework allows background threads to send `messages` or post `runnab
 
 HaMeR refers to `Handler`, `Message` and `Runnable`
 
-[HaMeR framework](./images/HaMeR.JPG)
+[HaMeR framework](https://raw.githubusercontent.com/wiki/Tuong-Nguyen/Android/images/HaMeR.JPG)
 
 **Notes:**
 > * UI thread has a `looper` by default.
