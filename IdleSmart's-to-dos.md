@@ -20,8 +20,12 @@ Dependency classes
 
 ## MainActivity.java
 **Problem**: There are many methods defined for sending data to the PBC (ex: sendVin - sendFleet - sendFeature - ...).
-
 **Suggestion**: Move them in their own class.
+
+**Problem**: UIHandler class is defined in MainActivity class. It makes MainActivity class big.
+**Suggestion**: Move it to its own class.
+
+# IdleSmart Architecture
 
 ## httpClient.java
 What done on this class are:
