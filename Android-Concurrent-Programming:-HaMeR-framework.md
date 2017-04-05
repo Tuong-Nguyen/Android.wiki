@@ -73,3 +73,31 @@ public class HamerThread extends HandlerThread {
     }
 }
 ```
+## Handling Messages with Handler
+The `Message` objects dispatched by `Looper` are processed by the handler with the method `Handler.handleMessage`
+```java
+public class MessageHandler extends Handler {
+        @Override
+        public void handleMessage(Message msg) {
+            switch (msg.what) {
+                // handle 'Hello' msg
+                case 0:{
+                    String hello = (String) msg.obj;
+                    System.out.println(hello);
+                    break;
+                }
+            }
+        }
+    }
+```
+# Conclusion
+In Android, if we want to achieve concurrent behavior, we need:
+* A handler by extending `Handler` class and override `handleMessage` method
+* Create a client (can be a service) that has association with the handler so that we can produce a message by `handler.sendMessage(Message)`
+* An Activity that has association with the handler so that the handler can access the UI.
+
+Ref:
+
+http://pierrchen.blogspot.com/2015/08/android-concurrent-programming-looper.html
+
+https://code.tutsplus.com/tutorials/concurrency-on-android-using-hamer-framework--cms-27129
