@@ -25,6 +25,9 @@ Dependency classes
 **Problem**: UIHandler class is defined in MainActivity class. It makes MainActivity class big.
 **Suggestion**: Move it to its own class.
 
+**Problem**: BroadcastReceiver class is defined in MainActivity class. It makes MainActivity class big.
+**Suggestion**: Move it to its own class
+
 # IdleSmart Architecture
 
 ## httpClient.java
