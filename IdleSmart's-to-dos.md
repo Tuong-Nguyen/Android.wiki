@@ -40,3 +40,14 @@ What done on this class are:
 * Update IdleSmart parameters (cabin temperature, battery, cold weather guard, ...) to server
 * Send activation request to server
 * Update installation state
+
+## AccessoryControl
+* USBReader: A thread for reading data from the PCB and send to MainActivity  
+- Use Handler to send information to MainActivity
+- Set to MainActivity static public properties
+- Write to log files
+* Manage 3 log files:
+- Log.bin
+- Datum.bin
+- CANlog.bin
+* Having methods for writing data to PCB
