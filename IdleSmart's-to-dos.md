@@ -24,7 +24,7 @@ Dependency classes
 **Problem**: UIHandler class is defined in MainActivity class. It makes MainActivity class big.  
 **Suggestion**: Move it to its own class.
 
-**Problem**: BroadcastReceiver class is defined in MainActivity class. It makes MainActivity class big.  
+**Problem**: ScreenReceiver class is defined in MainActivity class. It makes MainActivity class big.  
 **Suggestion**: Move it to its own class
 
 **Problem**: There are methods in AccessoryControl for managing Log files (Log - CAN - Datum). They are very similar.  
@@ -32,7 +32,15 @@ Dependency classes
 
 ##httpClient class
 **Problem**: This class extends Activity class which does not use.  
-**Solution**: Remove this inheritance
+**Solution**: Remove this inheritance  
+
+**Problem**: Some variables are not used.  
+**Solution**: Remove them.
+
+##AccessoryControl
+**Problem**: contants are not declared in order   
+**Solution**: Re-order them
+
 
 # IdleSmart Architecture
 
@@ -60,5 +68,5 @@ What done on this class are:
 
 ## Considerations
 * Use AppContext for keeping shared data
-* Use AppContext as a bootstrap point for creating appropriate objects and connection between them
+* Add a bootstrap method for creating appropriate objects and connection between them
 * Synchronization between threads.  
