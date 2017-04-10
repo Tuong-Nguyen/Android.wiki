@@ -28,6 +28,9 @@ Dependency classes
 **Problem**: BroadcastReceiver class is defined in MainActivity class. It makes MainActivity class big.
 **Suggestion**: Move it to its own class
 
+**Problem**: There are methods in AccessoryControl for managing Log files (Log - CAN - Datum). They are very similar.
+**Suggestion**: Create a class for those methods and use that class as association.
+
 # IdleSmart Architecture
 
 ## httpClient.java
@@ -43,11 +46,16 @@ What done on this class are:
 
 ## AccessoryControl
 * USBReader: A thread for reading data from the PCB and send to MainActivity  
-- Use Handler to send information to MainActivity
-- Set to MainActivity static public properties
-- Write to log files
+   - Use Handler to send information to MainActivity
+   - Set to MainActivity static public properties
+   - Write to log files
 * Manage 3 log files:
-- Log.bin
-- Datum.bin
-- CANlog.bin
-* Having methods for writing data to PCB
+   - Log.bin
+   - Datum.bin
+   - CANlog.bin
+* Having methods for writing data to PCB.
+
+## Considerations
+* Use AppContext for keeping shared data
+* Use AppContext as a bootstrap point for creating appropriate objects and connection between them
+* Synchronization between threads.  
