@@ -14,21 +14,20 @@ Dependency classes
 # Refactoring Items:
 
 ## Main layout (main.xml)
-**Problem**: Many small screen are defined in this layout which are named as fragment ex: powerOnFragment, passwordFragment, ... This makes a large file and it is hard to focus or find the correct part.
-
+**Problem**: Many small screen are defined in this layout which are named as fragment ex: powerOnFragment, passwordFragment, ... This makes a large file and it is hard to focus or find the correct part.  
 **Suggestion**: move them into separated files.
 
 ## MainActivity.java
-**Problem**: There are many methods defined for sending data to the PBC (ex: sendVin - sendFleet - sendFeature - ...).
+**Problem**: There are many methods defined for sending data to the PBC (ex: sendVin - sendFleet - sendFeature - ...).   
 **Suggestion**: Move them in their own class.
 
-**Problem**: UIHandler class is defined in MainActivity class. It makes MainActivity class big.
+**Problem**: UIHandler class is defined in MainActivity class. It makes MainActivity class big.  
 **Suggestion**: Move it to its own class.
 
-**Problem**: BroadcastReceiver class is defined in MainActivity class. It makes MainActivity class big.
+**Problem**: BroadcastReceiver class is defined in MainActivity class. It makes MainActivity class big.  
 **Suggestion**: Move it to its own class
 
-**Problem**: There are methods in AccessoryControl for managing Log files (Log - CAN - Datum). They are very similar.
+**Problem**: There are methods in AccessoryControl for managing Log files (Log - CAN - Datum). They are very similar.  
 **Suggestion**: Create a class for those methods and use that class as association.
 
 # IdleSmart Architecture
