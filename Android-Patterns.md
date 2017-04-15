@@ -1,0 +1,1 @@
+List some programming pattern in Android
