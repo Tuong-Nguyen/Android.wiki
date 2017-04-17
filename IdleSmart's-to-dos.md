@@ -73,9 +73,6 @@ What done on this class are:
 
 ## Plan (17/04/2017 - 21/04/2017)
 ### httpClient.java
-* Rewrite uncompiled methods:
-   * convertLogToJsonArray
-   * convertDatumToJsonArray
 * Move above methods to a util class
 * Apply `LogFile` class for all log file's operation (ex: open, write, read,...)
 * Remove all hardcode `.bin` file (define them as constants)
@@ -87,7 +84,14 @@ What done on this class are:
 ### LogFile.java
 * Complete unit tests for all methods: open, read, write, delete
 
+## Plan (24/04/2017 - 28/04/2017)
+### httpClient.java
+* Rewrite uncompiled methods and unit tests for them
+   * convertLogToJsonArray
+   * convertDatumToJsonArray
+
 ### UpdateGateway.java
-* Rewrite uncompiled methods:
+* Rewrite uncompiled methods and unit tests for them
    * sendCscHeaderToGateway
    * sendCscDataBlockToGateway
+...
