@@ -19,5 +19,7 @@ Button newPicButton = (Button)findViewById(R.id.my_btn);
 newPicButton.setOnClickListener(btnListener);
 ```
 
-We need to define inner class for implementing the Listener which makes the code harder to understand.
+With this option, we need to define inner class for implementing the Listener which makes the code harder to understand.
+If there are many buttons, multiple inner classes are created.
+
 Therefore, I prefer Option 1.
