@@ -32,19 +32,24 @@ Dependency classes
 
 ## httpClient class
 **Problem**: This class extends Activity class which does not use.  
-**Solution**: Remove this inheritance  
+**Suggestion**: Remove this inheritance  
 
 **Problem**: Some variables are not used.  
-**Solution**: Remove them.  
+**Suggestion**: Remove them.  
 
 **Problem**: This class contains the code for calling http requests along with other processing code. 
-**Solution**: Separate code for reading & writing to Server into a class for testing.  
-
-
+**Suggestion**: Separate code for reading & writing to Server into a class for testing.  
 
 ## AccessoryControl
+
 **Problem**: contants are not declared in order   
-**Solution**: Re-order them
+**Suggestion**: Re-order them  
+
+**Problem**: There are many commands which can be sent to PCB using write method of this class. It is hard to remember the parameters for each command.    
+**Suggestion**: Add a method for each command sent to PCB.  
+
+**Problem**: There are many commands which can be read from PCB (in UsbReader class).
+**Suggestion**: Add a method for parsing each command read from PCB. This help us to understand the code easier.
 
 
 # IdleSmart Architecture
@@ -75,6 +80,7 @@ What done on this class are:
 * Use AppContext for keeping shared data
 * Add a bootstrap method for creating appropriate objects and connection between them
 * Synchronization between threads.  
+* MainActivity class is really big. Separate it into multiple classes each has single responsibility.
 
 ## Plan (17/04/2017 - 21/04/2017)
 ### httpClient.java
