@@ -70,3 +70,20 @@ What done on this class are:
 * Use AppContext for keeping shared data
 * Add a bootstrap method for creating appropriate objects and connection between them
 * Synchronization between threads.  
+
+## Plan (17/04/2017 - 21/04/2017)
+### httpClient.java
+* Rewrite uncompiled methods:
+   * convertLogToJsonArray
+   * convertDatumToJsonArray
+* Move above methods to a util class
+* Remove all hardcode `.bin` file (define them as constants)
+* Remove all open buffered stream and buffered stream local variables of log files
+
+### AccessoryControl.java
+* Apply `LogFile` for `CANlog.bin`
+
+### UpdateGateway.java
+* Rewrite uncompiled methods:
+   * sendCscHeaderToGateway
+   * sendCscDataBlockToGateway
