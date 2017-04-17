@@ -30,14 +30,14 @@ Dependency classes
 **Problem**: There are methods in AccessoryControl for managing Log files (Log - CAN - Datum). They are very similar.  
 **Suggestion**: Create a class for those methods and use that class as association.  
 
-##httpClient class
+## httpClient class
 **Problem**: This class extends Activity class which does not use.  
 **Solution**: Remove this inheritance  
 
 **Problem**: Some variables are not used.  
 **Solution**: Remove them.
 
-##AccessoryControl
+## AccessoryControl
 **Problem**: contants are not declared in order   
 **Solution**: Re-order them
 
