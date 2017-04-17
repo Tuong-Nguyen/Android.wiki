@@ -73,7 +73,6 @@ What done on this class are:
 
 ## Plan (17/04/2017 - 21/04/2017)
 ### httpClient.java
-* Move above methods to a util class
 * Apply `LogFile` class for all log file's operation (ex: open, write, read,...)
 * Remove all hardcode `.bin` file (define them as constants)
 * Remove all open buffered stream and buffered stream local variables of log files
@@ -89,9 +88,11 @@ What done on this class are:
 * Rewrite uncompiled methods and unit tests for them
    * convertLogToJsonArray
    * convertDatumToJsonArray
+* Move above methods to a util class
 
 ### UpdateGateway.java
 * Rewrite uncompiled methods and unit tests for them
    * sendCscHeaderToGateway
    * sendCscDataBlockToGateway
+
 ...
