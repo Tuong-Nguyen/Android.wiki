@@ -77,6 +77,7 @@ What done on this class are:
    * convertLogToJsonArray
    * convertDatumToJsonArray
 * Move above methods to a util class
+* Apply `LogFile` class for all log file's operation (ex: open, write, read,...)
 * Remove all hardcode `.bin` file (define them as constants)
 * Remove all open buffered stream and buffered stream local variables of log files
 
