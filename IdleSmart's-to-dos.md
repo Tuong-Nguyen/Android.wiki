@@ -84,6 +84,9 @@ What done on this class are:
 ### AccessoryControl.java
 * Apply `LogFile` for `CANlog.bin`
 
+### LogFile.java
+* Complete unit tests for all methods: open, read, write, delete
+
 ### UpdateGateway.java
 * Rewrite uncompiled methods:
    * sendCscHeaderToGateway
