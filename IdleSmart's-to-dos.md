@@ -19,16 +19,16 @@ Dependency classes
 
 ## MainActivity.java
 **Problem**: There are many methods defined for sending data to the PBC (ex: sendVin - sendFleet - sendFeature - ...).   
-**Suggestion**: Move them in their own class.
+**Suggestion**: Move them in their own class.  
 
 **Problem**: UIHandler class is defined in MainActivity class. It makes MainActivity class big.  
-**Suggestion**: Move it to its own class.
+**Suggestion**: Move it to its own class.  
 
 **Problem**: ScreenReceiver class is defined in MainActivity class. It makes MainActivity class big.  
-**Suggestion**: Move it to its own class
+**Suggestion**: Move it to its own class  
 
 **Problem**: There are methods in AccessoryControl for managing Log files (Log - CAN - Datum). They are very similar.  
-**Suggestion**: Create a class for those methods and use that class as association.
+**Suggestion**: Create a class for those methods and use that class as association.  
 
 ##httpClient class
 **Problem**: This class extends Activity class which does not use.  
