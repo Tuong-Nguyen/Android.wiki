@@ -35,7 +35,12 @@ Dependency classes
 **Solution**: Remove this inheritance  
 
 **Problem**: Some variables are not used.  
-**Solution**: Remove them.
+**Solution**: Remove them.  
+
+**Problem**: This class contains the code for calling http requests along with other processing code. 
+**Solution**: Separate code for reading & writing to Server into a class for testing.  
+
+
 
 ## AccessoryControl
 **Problem**: contants are not declared in order   
