@@ -2,3 +2,4 @@ List some programming pattern in Android:
 
 [UI - Set event handler](https://github.com/Tuong-Nguyen/Android/wiki/Set-button-click-event-handler)  
 [Activity instance state - Save and Restore](https://github.com/Tuong-Nguyen/Android/wiki/Activity-instance-state---Save-and-Restore)  
+[Global data with Application Context](https://github.com/Tuong-Nguyen/Android/wiki/Global-data-with-Application-Context)  
