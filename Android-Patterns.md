@@ -3,5 +3,5 @@ List some programming pattern in Android:
 [UI - Set event handler](https://github.com/Tuong-Nguyen/Android/wiki/Set-button-click-event-handler)  
 [Activity instance state - Save and Restore](https://github.com/Tuong-Nguyen/Android/wiki/Activity-instance-state---Save-and-Restore)  
 [Global data with Application Context](https://github.com/Tuong-Nguyen/Android/wiki/Global-data-with-Application-Context)  
-[Fragment - Container communication](https://github.com/Tuong-Nguyen/Android/wiki/Fragment---Container-communication) 
+[Fragment - Container communication](https://github.com/Tuong-Nguyen/Android/wiki/Fragment---Container-communication)  
 [Working with JSON](https://github.com/Tuong-Nguyen/Android/wiki/Working-with-JSON)   
