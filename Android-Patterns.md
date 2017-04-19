@@ -5,3 +5,4 @@ List some programming pattern in Android:
 [Global data with Application Context](https://github.com/Tuong-Nguyen/Android/wiki/Global-data-with-Application-Context)  
 [Fragment - Container communication](https://github.com/Tuong-Nguyen/Android/wiki/Fragment---Container-communication)  
 [Working with JSON](https://github.com/Tuong-Nguyen/Android/wiki/Working-with-JSON)   
+[Working with XML](https://github.com/Tuong-Nguyen/Android/wiki/Working-with-XML)
