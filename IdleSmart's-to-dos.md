@@ -38,7 +38,10 @@ Dependency classes
 **Suggestion**: Remove them.  
 
 **Problem**: This class contains the code for calling http requests along with other processing code. 
-**Suggestion**: Separate code for reading & writing to Server into a class for testing.  
+**Suggestion**: Separate code for reading & writing to Server into a class for testing. 
+
+**Problem**: The application depends on server API. For testing the application, we need the server.
+**Suggestion**: Use swagger for defined the API and generate code for client and server stub. We can use server stub for testing.
 
 ## AccessoryControl
 
