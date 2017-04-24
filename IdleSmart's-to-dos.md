@@ -83,7 +83,8 @@ What done on this class are:
 * Use AppContext for keeping shared data
 * Add a bootstrap method for creating appropriate objects and connection between them
 * Synchronization between threads.  
-* MainActivity class is really big. Separate it into multiple classes each has single responsibility.
+* MainActivity class is really big. Separate it into multiple classes each has single responsibility.  
+* Upgrad application.  
 
 ## Plan (17/04/2017 - 21/04/2017)
 ### httpClient.java
