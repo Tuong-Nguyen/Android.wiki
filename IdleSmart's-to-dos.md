@@ -98,6 +98,9 @@ What done on this class are:
 
 ### LogFile.java
 * Complete unit tests for all methods: open, read, write, delete
+> Comments
+> * Add unit test for `write(byte[] buffer, int len)` method
+> * Add test cases for `write` method to ensure data written with correct format (not only data existing)
 
 ## Plan (24/04/2017 - 28/04/2017)
 ### httpClient.java
@@ -111,4 +114,11 @@ What done on this class are:
    * sendCscHeaderToGateway
    * sendCscDataBlockToGateway
 
+### MainActivity.java
+* Cleanup. Remove redundant method (they are moving to other class, please double check)
+* Remove unnecessary TODO
+* Refactor:
+   * `sendCmdString`, `sendFeatures`, `sendFleet`, `sendVIN`, `sendMaintInfo`, (refactor and move to other class, they are depended on AccessoryControl class only)
+   * `Time2MinsSecsStr`, `isInteger`, `toInteger`, move to util class
+   * 
 ...
