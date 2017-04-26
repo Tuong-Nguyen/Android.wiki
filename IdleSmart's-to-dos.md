@@ -107,6 +107,11 @@ What done on this class are:
 * Rewrite uncompiled methods and unit tests for them
    * convertLogToJsonArray
    * convertDatumToJsonArray
+> Comments:
+> * convertDatumToJsonArray: the function is used to read data by buffered reader, the number of line in file is `datumStatus (25)`.
+>    * Assumption: each line is a string that has format: `<timestamp> <datum_name> \<datum_value>\`.
+>    * While loop is used to go through each line in buffered reader, if `datum_name` and `datum_value` is not empty, add set of data (timestamp, datum_name, datum_value) to array of JSON, otherwise, go to next line
+
 * Move above methods to a util class
 
 ### UpdateGateway.java
