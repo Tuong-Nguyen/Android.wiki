@@ -113,6 +113,13 @@ What done on this class are:
 >    * While loop is used to go through each line in buffered reader, if `datum_name` and `datum_value` is not empty, add set of data (timestamp, datum_name, datum_value) to array of JSON, otherwise, go to next line
 
 * Move above methods to a util class
+> Comments:
+> * Rename `ConvertToJsonArray` class, ex: `JsonArrayConverter`
+> * `ConvertLogToJsonArrayInstrumentTest`, `ConvertDatumToJsonArrayInstrumentTest` classes
+>    * Add test case for data that has `timestamp`
+>    * Add test case for data that exceeds maximum lines (25)
+> * Replace current convert methods by new util class
+   
 
 ### UpdateGateway.java
 * Rewrite uncompiled methods and unit tests for them
