@@ -124,6 +124,10 @@ What done on this class are:
 ### UpdateGateway.java
 * Rewrite uncompiled methods and unit tests for them
    * sendCscHeaderToGateway
+
+## Plan (08/05/2017 - 12/05/2017)
+### UpdateGateway.java
+* Rewrite uncompiled methods and unit tests for them
    * sendCscDataBlockToGateway
 
 ### MainActivity.java
@@ -134,3 +138,7 @@ What done on this class are:
    * `Time2MinsSecsStr`, `isInteger`, `toInteger`, move to util class
    * 
 ...
+
+## Ideas
+* Move all dialogs in `MainActivity` to Dialog fragments: `serialDialog`, `maintDialog`, `commDialog`, `passwordDialog`, `alertDialog`
+* Move all param's methods, functionalities to `Params` class, add current param value list to this.
