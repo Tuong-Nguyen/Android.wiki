@@ -141,4 +141,7 @@ What done on this class are:
 
 ## Ideas
 * Move all dialogs in `MainActivity` to Dialog fragments: `serialDialog`, `maintDialog`, `commDialog`, `passwordDialog`, `alertDialog`
+* **Needs:**
+   * [Fragments](https://developer.android.com/guide/components/fragments.html)
+   * [Dialogs](https://developer.android.com/guide/topics/ui/dialogs.html)
 * Move all param's methods, functionalities to `Params` class, add current param value list to this.
