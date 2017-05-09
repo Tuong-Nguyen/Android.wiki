@@ -139,6 +139,8 @@ What done on this class are:
 * Move all param's methods, functionalities to `Params` class, add current param value list to this.
    * Move MainActivity's `aParam` variable to `Params` class as a property (ex: `currentValues`). `MainActivity` can use this property through `get`, `set` methods
    * `incrParam`, `decrParam`, `incrValue`, `decrValue`, `initializeRunningParams` 
+> **Comments**
+> * Params object should not be created as local variable of `httpClient` class. It should get from `MainActivity` class.
 
 ## Ideas
 * Move all dialogs in `MainActivity` to Dialog fragments: `serialDialog`, `maintDialog`, `commDialog`, `passwordDialog`, `alertDialog`
