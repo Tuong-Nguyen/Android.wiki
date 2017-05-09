@@ -136,12 +136,13 @@ What done on this class are:
 * Refactor:
    * `sendCmdString`, `sendFeatures`, `sendFleet`, `sendVIN`, `sendMaintInfo`, (refactor and move to other class, they are depended on AccessoryControl class only)
    * `Time2MinsSecsStr`, `isInteger`, `toInteger`, move to util class
-   * 
-...
+* Move all param's methods, functionalities to `Params` class, add current param value list to this.
+   * Move MainActivity's `aParam` variable to `Params` class as a property (ex: `currentValues`). `MainActivity` can use this property through `get`, `set` methods
+   * `incrParam`, `decrParam`, `incrValue`, `decrValue`, `initializeRunningParams` 
 
 ## Ideas
 * Move all dialogs in `MainActivity` to Dialog fragments: `serialDialog`, `maintDialog`, `commDialog`, `passwordDialog`, `alertDialog`
 * **Needs:**
    * [Fragments](https://developer.android.com/guide/components/fragments.html)
    * [Dialogs](https://developer.android.com/guide/topics/ui/dialogs.html)
-* Move all param's methods, functionalities to `Params` class, add current param value list to this.
+
