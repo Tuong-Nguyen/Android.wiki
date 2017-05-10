@@ -17,3 +17,5 @@ References:
 ### Create Google Maps activity
 * Use Android Studio wizard
 * https://developers.google.com/maps/documentation/android-api/map
+# Sync Data from Server
+[Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter.html)
