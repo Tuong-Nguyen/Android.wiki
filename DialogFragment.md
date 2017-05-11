@@ -1,8 +1,10 @@
 # Creating a Dialog Fragment
 - **Create a class DialogExample is extended by DialogFragment**
 
-`public class DialogExample extends DialogFragment{
-}` 
+```java
+public class DialogExample extends DialogFragment{
+}
+``` 
 
 - **Creating a AlertDialog in the onCreateDialog() callback method**
 
