@@ -18,4 +18,32 @@ References:
 * Use Android Studio wizard
 * https://developers.google.com/maps/documentation/android-api/map
 # Sync Data from Server
-[Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter.html)
+Reference: [Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter.html)
+![SyncAdapter](http://3.bp.blogspot.com/-UtWc0DhVWFc/VgJOKaRJDnI/AAAAAAAAIsQ/mYeIYZcyg4U/s1600/SyncAdapter_large.png)
+## Authenticator
+* Plugs Android accounts and authentication framework for handling user credentials (ex: login)
+* If don't use user account or login, we still need provide an authenticator component but it's stub
+* Bound with a `Service` that allows the framework call and pass data.
+### Steps
+* Create stub `Authenticator`
+* Bind to framework by using Service
+* Add metadata file for `Authenticator`
+* Declare `Authenticator` and `AuthenticatorService` in manifest
+## ContentProvider
+* Use to store the local data.
+* If run `SyncAdapter` without `ContentProvider`, the sync adapter crashes
+### Steps
+https://developer.android.com/guide/topics/providers/content-provider-creating.html
+## SyncAdapter
+* Encapsulates the code of tasks that transfer data between the device and server
+### Steps
+* Create a sync adapter by extends `AbsrtactThreadedSyncAdapter`
+   * Override `onPerformSync`
+      * Connect to server
+      * Download and upload data
+      * Handling data conflict
+      * Clean up
+* Bind `SyncAdapter` to framework with a `Service`
+* Add metadata file
+* Declare `SyncAdapter` and `SyncService` in manifest
+* Add permissions: `android.permission.INTERNET`, `android.permission.READ_SYNC_SETTINGS`, `android.permission.WRITE_SYNC_SETTINGS`, `android.permission.AUTHENTICATE_ACCOUNTS`
