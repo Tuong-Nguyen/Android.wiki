@@ -6,11 +6,10 @@
 
 - **Creating a AlertDialog in the onCreateDialog() callback method**
 
-`public class DialogExample extends DialogFragment{
+`public class DialogExample extends DialogFragment{`
 
-       public DialogExample() {
-    }
-`
+       `public DialogExample() {`
+    `}`
  `@Override`
     
   `public Dialog onCreateDialog(Bundle savedInstanceState) {`
@@ -42,7 +41,7 @@
     `}`
 `}`
 
-- **_**MainActivity **_is extended by _**FragmentActivity **_and call _**FragmentManager **_to show this Dialog**
+- **MainActivity is extended by FragmentActivity and call FragmentManager to show this Dialog**
 
 `public class MainActivity extends FragmentActivity {`
 `@Override`
