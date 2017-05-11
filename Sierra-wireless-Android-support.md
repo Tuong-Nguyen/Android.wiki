@@ -7,7 +7,7 @@ References:
 ### Project configuration
 * Install Android SDK
 * Add Google Play services package to project https://developers.google.com/android/guides/setup
-* Get a Google Maps API key
+* Get a Google Maps API key https://developers.google.com/maps/documentation/android-api/signup#use-key
 * Add settings to app's manifest
    * Specify API key
    * Add Android permissions
