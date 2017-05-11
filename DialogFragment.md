@@ -83,3 +83,95 @@ public class DialogExample extends DialogFragment{
 
 }
 ```
+# Passing Data to Activity
+
+- **Define an interface with methods that can be invoked to pass data result to the activity**
+``` java
+public interface PassingDataListener {
+    void onFinishEditDialog(String inputText);
+}
+```
+- **Setup a view event which invokes the custom listener passing data through the method**
+``` java
+public class DialogFragmentPassingData extends DialogFragment {
+
+    private EditText etName;
+    private Button btnDone;
+
+    public DialogFragmentPassingData() {
+    }
+
+    public static DialogFragmentPassingData newInstance(String title) {
+        DialogFragmentPassingData frag = new DialogFragmentPassingData();
+        Bundle args = new Bundle();
+        args.putString("title", title);
+        frag.setArguments(args);
+        return frag;
+    }
+    @Override
+
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
+    }
+
+    @Override
+
+    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        // Get field from view
+        etName = (EditText) view.findViewById(R.id.txt_your_name);
+        btnDone = (Button) view.findViewById(R.id.btnDone);
+        // Fetch arguments from bundle and set title
+        String title = getArguments().getString("title", "Enter Name");
+        getDialog().setTitle(title);
+        btnDone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PassingDataListenerInterface listener = (PassingDataListenerInterface) getActivity();
+                listener.onFinishEditDialog(etName.getText().toString());
+                dismiss();
+            }
+        });
+
+
+    }
+
+}
+```
+- **Implement the interface in the Activity defining behavior for when the event is triggered**
+``` java
+public class MainActivity extends AppCompatActivity implements PassingDataListenerInterface {
+    public Button btn;
+    public EditText mName;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        btn = (Button) findViewById(R.id.btn);
+        mName = (EditText) findViewById(R.id.name);
+        btn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showEditDialog();
+            }
+        });
+
+    }
+    private void showEditDialog() {
+
+        FragmentManager fm = getSupportFragmentManager();
+
+        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance("Some Title");
+
+        editNameDialogFragment.show(fm, "fragment_edit_name");
+
+    }
+
+    @Override
+    public void onFinishEditDialog(String inputText) {
+        mName.setText(inputText);
+    }
+}
+
+```
