@@ -8,7 +8,7 @@
 
 `public class DialogExample extends DialogFragment{`
 
-       `public DialogExample() {`
+     ` public DialogExample() {`
 
     `}`
 
