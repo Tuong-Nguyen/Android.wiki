@@ -42,7 +42,8 @@
     `}`
 `}`
 
-- **MainActivity is extended by FragmentActivity and call FragmentManager to show this Dialog**
+- **_**MainActivity **_is extended by _**FragmentActivity **_and call _**FragmentManager **_to show this Dialog**
+
 `public class MainActivity extends FragmentActivity {`
 `@Override`
     `protected void onCreate(Bundle savedInstanceState) {`
