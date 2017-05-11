@@ -18,7 +18,6 @@ References:
 * Use Android Studio wizard
 * https://developers.google.com/maps/documentation/android-api/map
 # Sync Data from Server
-Reference: [Sync Adapter](https://developer.android.com/training/sync-adapters/creating-sync-adapter.html)
 ![SyncAdapter](http://3.bp.blogspot.com/-UtWc0DhVWFc/VgJOKaRJDnI/AAAAAAAAIsQ/mYeIYZcyg4U/s1600/SyncAdapter_large.png)
 ## Authenticator
 * Plugs Android accounts and authentication framework for handling user credentials (ex: login)
@@ -29,6 +28,8 @@ Reference: [Sync Adapter](https://developer.android.com/training/sync-adapters/c
 * Bind to framework by using Service
 * Add metadata file for `Authenticator`
 * Declare `Authenticator` and `AuthenticatorService` in manifest
+
+https://developer.android.com/training/sync-adapters/creating-authenticator.html
 ## ContentProvider
 * Use to store the local data.
 * If run `SyncAdapter` without `ContentProvider`, the sync adapter crashes
@@ -47,3 +48,5 @@ https://developer.android.com/guide/topics/providers/content-provider-creating.h
 * Add metadata file
 * Declare `SyncAdapter` and `SyncService` in manifest
 * Add permissions: `android.permission.INTERNET`, `android.permission.READ_SYNC_SETTINGS`, `android.permission.WRITE_SYNC_SETTINGS`, `android.permission.AUTHENTICATE_ACCOUNTS`
+
+https://developer.android.com/training/sync-adapters/creating-sync-adapter.html
