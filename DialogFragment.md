@@ -9,7 +9,9 @@
 `public class DialogExample extends DialogFragment{`
 
        `public DialogExample() {`
+
     `}`
+
  `@Override`
     
   `public Dialog onCreateDialog(Bundle savedInstanceState) {`
@@ -25,33 +27,56 @@
  // 2.1. Add the buttons
         
   `builder.setPositiveButton(R.string.accept, new DialogInterface.OnClickListener() {`
-          `public void onClick(DialogInterface dialog, int id) {`
+          
+         `public void onClick(DialogInterface dialog, int id) {`
+
                 `// User clicked OK button`
+
             `}`
+
         `});`
+
        ` builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {`
+
             `public void onClick(DialogInterface dialog, int id) {`
+
                 `// User cancelled the dialog`
+
             `}`
+
         `});`
+
         // 3. Get the AlertDialog from create()
+
        ` AlertDialog dialog = builder.create();`
 
         `return dialog;`
+
     `}`
+
 `}`
 
 - **MainActivity is extended by FragmentActivity and call FragmentManager to show this Dialog**
 
 `public class MainActivity extends FragmentActivity {`
-`@Override`
+
+    `@Override`
+
     `protected void onCreate(Bundle savedInstanceState) {`
+
         `super.onCreate(savedInstanceState);`
+
         `setContentView(R.layout.activity_main);`
+
        `}`
+
      `.....`
+
         `FragmentManager manager = getSupportFragmentManager();`
+
         `DialogExample dialogFragment = new DialogExample();`
+
         `dialogFragment.show(manager, "myfragment");`
 
 `}`
+
