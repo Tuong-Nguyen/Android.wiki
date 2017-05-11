@@ -128,7 +128,7 @@ public class DialogFragmentPassingData extends DialogFragment {
         btnDone.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                PassingDataListenerInterface listener = (PassingDataListenerInterface) getActivity();
+                PassingDataListener listener = (PassingDataListener) getActivity();
                 listener.onFinishEditDialog(etName.getText().toString());
                 dismiss();
             }
@@ -141,7 +141,7 @@ public class DialogFragmentPassingData extends DialogFragment {
 ```
 - **Implement the interface in the Activity defining behavior for when the event is triggered**
 ``` java
-public class MainActivity extends AppCompatActivity implements PassingDataListenerInterface {
+public class MainActivity extends AppCompatActivity implements PassingDataListener {
     public Button btn;
     public EditText mName;
     @Override
