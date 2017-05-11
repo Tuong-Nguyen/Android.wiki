@@ -50,3 +50,7 @@ https://developer.android.com/guide/topics/providers/content-provider-creating.h
 * Add permissions: `android.permission.INTERNET`, `android.permission.READ_SYNC_SETTINGS`, `android.permission.WRITE_SYNC_SETTINGS`, `android.permission.AUTHENTICATE_ACCOUNTS`
 
 https://developer.android.com/training/sync-adapters/creating-sync-adapter.html
+## Get data from ContentProvider
+* Activity implements `LoaderManager.LoaderCallbacks<Cursor>`
+* Loaders do queries in a background thread
+* Can use `ContentObserver` that is triggered when data in the content provider changes. When the sync adapter updates the content provider, the ContentObserver responds by resetting the loader and then reloading it.
