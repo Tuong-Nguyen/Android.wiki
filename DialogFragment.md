@@ -84,14 +84,10 @@ public class DialogExample extends DialogFragment{
 }
 ```
 # Passing Data to Activity
-
-- **Define an interface with methods that can be invoked to pass data result to the activity**
-``` java
-public interface PassingDataListener {
-    void onFinishEditDialog(String inputText);
-}
-```
-- **Setup a view event which invokes the custom listener passing data through the method**
+## Custom View
+ 1. An example fragment XML file in res/layout/dialog_fragment_passing_data.xml
+ 2. Defining the fragment itself extending from the support version of dialog fragment.
+It can get information from MainActivity by parameter and put them in Bundle.
 ``` java
 public class DialogFragmentPassingData extends DialogFragment {
 
@@ -100,7 +96,7 @@ public class DialogFragmentPassingData extends DialogFragment {
 
     public DialogFragmentPassingData() {
     }
-
+   
     public static DialogFragmentPassingData newInstance(String title) {
         DialogFragmentPassingData frag = new DialogFragmentPassingData();
         Bundle args = new Bundle();
@@ -125,23 +121,12 @@ public class DialogFragmentPassingData extends DialogFragment {
         // Fetch arguments from bundle and set title
         String title = getArguments().getString("title", "Enter Name");
         getDialog().setTitle(title);
-        btnDone.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                PassingDataListener listener = (PassingDataListener) getActivity();
-                listener.onFinishEditDialog(etName.getText().toString());
-                dismiss();
-            }
-        });
-
-
     }
-
 }
 ```
-- **Implement the interface in the Activity defining behavior for when the event is triggered**
+ 3. Showing the dialog in an Activity extending AppCompatActivity:
 ``` java
-public class MainActivity extends AppCompatActivity implements PassingDataListener {
+public class MainActivity extends AppCompatActivity {
     public Button btn;
     public EditText mName;
     @Override
@@ -150,6 +135,7 @@ public class MainActivity extends AppCompatActivity implements PassingDataListen
         setContentView(R.layout.activity_main);
         btn = (Button) findViewById(R.id.btn);
         mName = (EditText) findViewById(R.id.name);
+
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -162,16 +148,49 @@ public class MainActivity extends AppCompatActivity implements PassingDataListen
 
         FragmentManager fm = getSupportFragmentManager();
 
-        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance("Some Title");
+        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance(mName.getText().toString());
 
         editNameDialogFragment.show(fm, "fragment_edit_name");
 
     }
+}
+```
+**Note: **For this to work properly make sure that all the fragment related items (FragmentDialog) are from the android.support.v4.app namespace.
 
+## Passing Data
+
+- **Define an interface with methods that can be invoked to pass data result to the activity**
+``` java
+public interface PassingDataListener {
+    void onFinishEditDialog(String inputText);
+}
+```
+- **Setup a view event which invokes the custom listener passing data through the method**
+``` java
+public class DialogFragmentPassingData extends DialogFragment {
+     ...
+    @Override
+    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        ....
+        btnDone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                PassingDataListener listener = (PassingDataListener) getActivity();
+                listener.onFinishEditDialog(etName.getText().toString());
+                dismiss();
+            }
+        });
+    }
+}
+```
+- **Implement the interface in the Activity defining behavior for when the event is triggered**
+``` java
+public class MainActivity extends AppCompatActivity implements PassingDataListener {
+    ...
     @Override
     public void onFinishEditDialog(String inputText) {
         mName.setText(inputText);
     }
 }
-
 ```
