@@ -120,7 +120,7 @@ public class DialogFragmentPassingData extends DialogFragment {
     }
 }
 ```
- 3. Showing the dialog in an Activity extending AppCompatActivity:
+ - **Showing the dialog in an Activity extending AppCompatActivity:**
 ``` java
 public class MainActivity extends AppCompatActivity {
     public Button btn;
