@@ -141,10 +141,20 @@ What done on this class are:
    * `incrParam`, `decrParam`, `incrValue`, `decrValue`, `initializeRunningParams` 
 > **Comments**
 > * Params object should not be created as local variable of `httpClient` class. It should get from `MainActivity` class.
+* Learn how to use [fragment](https://developer.android.com/guide/components/fragments.html) and [dialog fragment](https://developer.android.com/guide/topics/ui/dialogs.html):
+   * Get data from main activity
+   * Pass data for main activity
+* Write wiki how to use dialog fragment
 
-## Ideas
+## Plan (15/05/2017 - 19/05/2017)
 * Move all dialogs in `MainActivity` to Dialog fragments: `serialDialog`, `maintDialog`, `commDialog`, `passwordDialog`, `alertDialog`
-* **Needs:**
-   * [Fragments](https://developer.android.com/guide/components/fragments.html)
-   * [Dialogs](https://developer.android.com/guide/topics/ui/dialogs.html)
+   * Implement
+      * serialDialog 2h
+      * commDialog 2h
+      * serialDialog 2h
+      * maintDialog 4h
+      * passwordDialog 4h
+   * Review and rework 6h
+## Ideas
+
 
