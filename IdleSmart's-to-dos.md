@@ -155,7 +155,7 @@ What done on this class are:
       * maintDialog 4h
       * passwordDialog 4h
    * Review and rework 4h
-* Unit tests?
-## Ideas
 
+## Ideas
+Learn [Robolectric](http://robolectric.org/) for testing fragment?
 
