@@ -55,9 +55,9 @@ public class DialogExample extends DialogFragment{
 
 }
 ```
-# Passing Data to Activity
+# Passing Data
 ## Custom View
- 1. An example fragment XML file in res/layout/dialog_fragment_passing_data.xml
+ - **An example fragment XML file in res/layout/dialog_fragment_passing_data.xml**
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/edit_name"
@@ -84,8 +84,9 @@ public class DialogExample extends DialogFragment{
 
 </LinearLayout>
 ```
- 2. Defining the fragment itself extending from the support version of dialog fragment.
-It can get information from MainActivity by parameter and put them in Bundle.
+## Passing Data from Activity to Fragment
+  - **Defining the fragment itself extending from the support version of dialog fragment.**
+**It can get information from MainActivity by parameter and put them in Bundle.**
 ``` java
 public class DialogFragmentPassingData extends DialogFragment {
 
@@ -146,13 +147,12 @@ public class MainActivity extends AppCompatActivity {
         DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance(mName.getText().toString());
 
         editNameDialogFragment.show(fm, "fragment_edit_name");
-
     }
 }
 ```
 **Note:** For this to work properly make sure that all the fragment related items (FragmentDialog) are from the _android.support.v4.app_ namespace.
 
-## Passing Data
+## Passing Data from Fragment to Activity
 
 - **Define an interface with methods that can be invoked to pass data result to the activity**
 ``` java
