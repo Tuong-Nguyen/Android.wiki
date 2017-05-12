@@ -8,6 +8,7 @@ public class DialogFragmentPassingData extends DialogFragment{
 
 - **DialogFragment actually comes with two ways (and possibly more) of setting UI**
 1. Standard Dialog.
+
 If we need a fairly standard AlertDialog with just a small tweak to it. We have to override onCreateDialog(). This allows you to build our AlertDialog and let the system handle the view creation.
 ```java
 public class DialogFragmentPassingData extends DialogFragment{
@@ -28,6 +29,7 @@ public class DialogFragmentPassingData extends DialogFragment{
 }
 ```
 2. Custom View
+
 For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method. This is where most Fragments do their UI setup as well.
 ``` java
 public class DialogFragmentPassingData extends DialogFragment {
@@ -37,25 +39,6 @@ public class DialogFragmentPassingData extends DialogFragment {
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
     }
-}
-```
-
-- **MainActivity is extended by FragmentActivity and call FragmentManager to show this Dialog**
-
-```java
- public class MainActivity extends FragmentActivity {
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-       }
-       //.....
-        FragmentManager manager = getSupportFragmentManager();
-
-        DialogExample dialogFragment = new DialogExample();
-
-        dialogFragment.show(manager, "myfragment");
-
 }
 ```
 # Passing Data
@@ -114,38 +97,6 @@ public class DialogFragmentPassingData extends DialogFragment {
     }
 }
 ```
- - **Showing the dialog in an Activity extending AppCompatActivity:**
-``` java
-public class MainActivity extends AppCompatActivity {
-    public Button btn;
-    public EditText mName;
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        btn = (Button) findViewById(R.id.btn);
-        mName = (EditText) findViewById(R.id.name);
-
-        btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                showEditDialog();
-            }
-        });
-
-    }
-    private void showEditDialog() {
-
-        FragmentManager fm = getSupportFragmentManager();
-
-        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance(mName.getText().toString());
-
-        editNameDialogFragment.show(fm, "fragment_edit_name");
-    }
-}
-```
-**Note:** For this to work properly make sure that all the fragment related items (FragmentDialog) are from the _android.support.v4.app_ namespace.
-
 ## Passing Data from Fragment to Activity
 
 - **Define a Listener that can be invoked to pass data result to the activity**
@@ -183,3 +134,15 @@ public class MainActivity extends AppCompatActivity implements PassingDataListen
     }
 }
 ```
+ - **Showing the dialog in an Activity extending AppCompatActivity:**
+``` java
+public class MainActivity extends AppCompatActivity {
+    //...
+    private void showEditDialog() {
+        FragmentManager fm = getSupportFragmentManager();
+        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance(mName.getText().toString());
+        editNameDialogFragment.show(fm, "fragment_edit_name");
+    }
+}
+```
+**Note:** For this to work properly make sure that all the fragment related items (FragmentDialog) are from the _android.support.v4.app_ namespace.
