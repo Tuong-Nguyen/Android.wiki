@@ -154,7 +154,8 @@ What done on this class are:
       * serialDialog 2h
       * maintDialog 4h
       * passwordDialog 4h
-   * Review and rework 6h
+   * Review and rework 4h
+* Unit tests?
 ## Ideas
 
 
