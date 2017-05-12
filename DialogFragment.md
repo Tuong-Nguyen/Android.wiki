@@ -29,7 +29,6 @@ public class DialogFragmentPassingData extends DialogFragment{
 }
 ```
 2. Custom View
-## Custom View
  - **An example fragment XML file in res/layout/dialog_fragment_passing_data.xml**
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
