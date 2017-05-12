@@ -29,22 +29,8 @@ public class DialogFragmentPassingData extends DialogFragment{
 }
 ```
 2. Custom View
-
-For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method. This is where most Fragments do their UI setup as well.
-``` java
-public class DialogFragmentPassingData extends DialogFragment {
-   //...
- @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
-    }
-}
-```
-# Passing Data
 ## Custom View
  - **An example fragment XML file in res/layout/dialog_fragment_passing_data.xml**
-We can create a custom view to conveniently pass data
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/edit_name"
@@ -71,6 +57,18 @@ We can create a custom view to conveniently pass data
 
 </LinearLayout>
 ```
+For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method. This is where most Fragments do their UI setup as well.
+``` java
+public class DialogFragmentPassingData extends DialogFragment {
+   //...
+ @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
+    }
+}
+```
+# Passing Data
 ## Passing Data from Activity to Fragment
   - **Defining the fragment itself extending from the support version of dialog fragment.**
 **It can get information from MainActivity by parameter and put them in Bundle.**
