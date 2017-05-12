@@ -1,16 +1,17 @@
 # Creating a Dialog Fragment
-- **Create a class DialogExample is extended by DialogFragment**
+- **Create a class DialogFragmentPassingData is extended by DialogFragment**
 
 ```java
-public class DialogExample extends DialogFragment{
+public class DialogFragmentPassingData extends DialogFragment{
 }
 ``` 
 
-- **Creating a AlertDialog in the onCreateDialog() callback method**
+- **DialogFragment actually comes with two ways (and possibly more) of setting UI**
+1. Standard Dialog.
+If we need a fairly standard AlertDialog with just a small tweak to it. We have to override onCreateDialog(). This allows you to build our AlertDialog and let the system handle the view creation.
 ```java
-public class DialogExample extends DialogFragment{
-      public DialogExample() {
-    }
+public class DialogFragmentPassingData extends DialogFragment{
+    //...
  @Override 
   public Dialog onCreateDialog(Bundle savedInstanceState) {        
   
@@ -19,24 +20,26 @@ public class DialogExample extends DialogFragment{
         
   // 2. Chain together various setter methods to set the dialog characteristics      
   builder.setMessage(R.string.dialog_message).setTitle(R.string.dialog_title);
-       
- // 2.1. Add the buttons
-  builder.setPositiveButton(R.string.accept, new DialogInterface.OnClickListener() {         
-         public void onClick(DialogInterface dialog, int id) {
-                // User clicked OK button
-            }
-        });
-        builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int id) {
-                // User cancelled the dialog
-            }
-        });
-        // 3. Get the AlertDialog from create()
+      //... 
+  // 3. Get the AlertDialog from create()
         AlertDialog dialog = builder.create();
         return dialog;
     }
 }
 ```
+2. Custom View
+For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method. This is where most Fragments do their UI setup as well.
+``` java
+public class DialogFragmentPassingData extends DialogFragment {
+   //...
+ @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
+    }
+}
+```
+
 - **MainActivity is extended by FragmentActivity and call FragmentManager to show this Dialog**
 
 ```java
@@ -58,6 +61,7 @@ public class DialogExample extends DialogFragment{
 # Passing Data
 ## Custom View
  - **An example fragment XML file in res/layout/dialog_fragment_passing_data.xml**
+We can create a custom view to conveniently pass data
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/edit_name"
@@ -89,13 +93,7 @@ public class DialogExample extends DialogFragment{
 **It can get information from MainActivity by parameter and put them in Bundle.**
 ``` java
 public class DialogFragmentPassingData extends DialogFragment {
-
-    private EditText etName;
-    private Button btnDone;
-
-    public DialogFragmentPassingData() {
-    }
-   
+   //...
     public static DialogFragmentPassingData newInstance(String title) {
         DialogFragmentPassingData frag = new DialogFragmentPassingData();
         Bundle args = new Bundle();
@@ -103,11 +101,7 @@ public class DialogFragmentPassingData extends DialogFragment {
         frag.setArguments(args);
         return frag;
     }
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
-    }
+   //...
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -154,7 +148,7 @@ public class MainActivity extends AppCompatActivity {
 
 ## Passing Data from Fragment to Activity
 
-- **Define an interface with methods that can be invoked to pass data result to the activity**
+- **Define a Listener that can be invoked to pass data result to the activity**
 ``` java
 public interface PassingDataListener {
     void onFinishEditDialog(String inputText);
