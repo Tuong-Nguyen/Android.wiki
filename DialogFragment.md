@@ -81,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
 ```
 # Passing Data
 ## Passing Data from Activity to Fragment
-  - **From Activity, sendding data with bundle as: **
+  - **From Activity, sendding data with bundle as**
 ``` java
         DialogFragmentPassingData frag = new DialogFragmentPassingData();
         Bundle args = new Bundle();
