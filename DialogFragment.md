@@ -6,10 +6,11 @@ public class DialogFragmentPassingData extends DialogFragment{
 }
 ``` 
 
-- **DialogFragment actually comes with two ways (and possibly more) of setting UI**
+- **DialogFragment actually comes with two ways of setting UI**
 1. Standard Dialog.
 
-If we need a fairly standard AlertDialog with just a small tweak to it. We have to override onCreateDialog(). This allows you to build our AlertDialog and let the system handle the view creation.
+To build AlertDialog, we have to override onCreateDialog().
+
 ```java
 public class DialogFragmentPassingData extends DialogFragment{
     //...
@@ -56,7 +57,7 @@ public class DialogFragmentPassingData extends DialogFragment{
 
 </LinearLayout>
 ```
-For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method. This is where most Fragments do their UI setup as well.
+For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method.
 ``` java
 public class DialogFragmentPassingData extends DialogFragment {
    //...
@@ -64,6 +65,17 @@ public class DialogFragmentPassingData extends DialogFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
+    }
+}
+```
+ - **Showing the dialog in an Activity extending AppCompatActivity:**
+``` java
+public class MainActivity extends AppCompatActivity {
+    //...
+    private void showEditDialog() {
+        FragmentManager fm = getSupportFragmentManager();
+        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance(mName.getText().toString());
+        editNameDialogFragment.show(fm, "fragment_edit_name");
     }
 }
 ```
@@ -124,15 +136,5 @@ public class MainActivity extends AppCompatActivity implements PassingDataListen
     }
 }
 ```
- - **Showing the dialog in an Activity extending AppCompatActivity:**
-``` java
-public class MainActivity extends AppCompatActivity {
-    //...
-    private void showEditDialog() {
-        FragmentManager fm = getSupportFragmentManager();
-        DialogFragmentPassingData editNameDialogFragment = DialogFragmentPassingData.newInstance(mName.getText().toString());
-        editNameDialogFragment.show(fm, "fragment_edit_name");
-    }
-}
-```
+
 **Note:** For this to work properly make sure that all the fragment related items (FragmentDialog) are from the _android.support.v4.app_ namespace.
