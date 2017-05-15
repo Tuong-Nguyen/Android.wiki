@@ -69,30 +69,23 @@ public class DialogFragmentPassingData extends DialogFragment {
 ```
 # Passing Data
 ## Passing Data from Activity to Fragment
-  - **Defining the fragment itself extending from the support version of dialog fragment.**
-**It can get information from MainActivity by parameter and put them in Bundle.**
+  - **From Activity, sendding data with bundle as: **
 ``` java
-public class DialogFragmentPassingData extends DialogFragment {
-   //...
-    public static DialogFragmentPassingData newInstance(String title) {
         DialogFragmentPassingData frag = new DialogFragmentPassingData();
         Bundle args = new Bundle();
         args.putString("title", title);
         frag.setArguments(args);
-        return frag;
-    }
-   //...
+```
+ - **In Fragment, we have to override onCreateView method:**
+``` java
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // Get field from view
-        etName = (EditText) view.findViewById(R.id.txt_your_name);
-        btnDone = (Button) view.findViewById(R.id.btnDone);
+        //...
         // Fetch arguments from bundle and set title
         String title = getArguments().getString("title", "Enter Name");
         getDialog().setTitle(title);
     }
-}
 ```
 ## Passing Data from Fragment to Activity
 
