@@ -1,38 +1,41 @@
-# Creating a Dialog Fragment
-- **Create a class DialogFragmentPassingData is extended by DialogFragment**
-
+# DialogFragment usage
+* Create a class `DialogFragmentPassingData` is extended by `DialogFragment`
 ```java
 public class DialogFragmentPassingData extends DialogFragment{
 }
 ``` 
-
-- **DialogFragment actually comes with two ways of setting UI**
-1. Standard Dialog.
-
-To build AlertDialog, we have to override onCreateDialog().
-
+* `DialogFragment` actually comes with two ways of setting UI: **Standard dialog** and **custom view dialog**
+## Standard Dialog
+There is a `AlertDialog` in our `DialogFragment`. We have to override `onCreateDialog()`.
 ```java
 public class DialogFragmentPassingData extends DialogFragment{
     //...
- @Override 
+  @Override 
   public Dialog onCreateDialog(Bundle savedInstanceState) {        
-  
-  // 1. Instantiate an AlertDialog.Builder with its constructor        
-  AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        
-  // 2. Chain together various setter methods to set the dialog characteristics      
-  builder.setMessage(R.string.dialog_message).setTitle(R.string.dialog_title);
-      //... 
-  // 3. Get the AlertDialog from create()
-        AlertDialog dialog = builder.create();
-        return dialog;
-    }
+    // Create AlertDialog
+    // ...
+    return dialog;       
 }
 ```
+### AlertDialog
+* Instantiate an `AlertDialog.Builder` with its *constructor*
+```java
+    AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+```
+* Chain together various setter methods to set the dialog characteristics: `message` and `title`
+```java
+    builder.setMessage(R.string.dialog_message).setTitle(R.string.dialog_title);
+```
+* Create `AlertDialog` from `Builder`
+```java
+    AlertDialog dialog = builder.create();
+```
+
 ![AlertDialog](https://github.com/Tuong-Nguyen/Android/blob/develop/AlertDialog.png)
 
-2. Custom View
- An example fragment XML file in res/layout/dialog_fragment_passing_data.xml
+## Custom View Dialog
+### Create a dialog custom layout
+An example fragment XML file in `res/layout/dialog_fragment_passing_data.xml`
 ```xml
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/edit_name"
@@ -59,18 +62,16 @@ public class DialogFragmentPassingData extends DialogFragment{
 
 </LinearLayout>
 ```
-For dialogs where almost all aspects need to be customized, you can use the onCreateView(...) method.
+### Override `onCreateView(...)` method.
 ``` java
-public class DialogFragmentPassingData extends DialogFragment {
-   //...
- @Override
+    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.dialog_fragment_passing_data, container);
     }
 }
 ```
- - **Showing the dialog in an Activity extending AppCompatActivity:**
+### Showing the dialog in an `Activity` extending `AppCompatActivity`
 ``` java
 public class MainActivity extends AppCompatActivity {
     //...
@@ -82,15 +83,17 @@ public class MainActivity extends AppCompatActivity {
 }
 ```
 # Passing Data
-## Passing Data from Activity to Fragment
-  - **From Activity, sendding data with bundle as**
+## Passing Data from `Activity` to `Fragment`
+* From `Activity`, sending data with **`Bundle`** as
 ``` java
         DialogFragmentPassingData frag = new DialogFragmentPassingData();
         Bundle args = new Bundle();
         args.putString("title", title);
         frag.setArguments(args);
 ```
- - **In Fragment, we have to override onCreateView method:**
+* In `Fragment`, we have to 
+   * Override `onCreateView` method
+   * Get data from `Bundle` through `getArguments` method
 ``` java
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
@@ -101,15 +104,14 @@ public class MainActivity extends AppCompatActivity {
         getDialog().setTitle(title);
     }
 ```
-## Passing Data from Fragment to Activity
-
-- **Define a Listener that can be invoked to pass data result to the activity**
+## Passing Data from `Fragment` to `Activity`
+* Define a `Listener` that can be invoked to pass data result to the activity
 ``` java
 public interface PassingDataListener {
     void onFinishEditDialog(String inputText);
 }
 ```
-- **Setup a view event which invokes the custom listener passing data through the method**
+* Setup a view event which invokes the custom listener passing data through the method
 ``` java
 public class DialogFragmentPassingData extends DialogFragment {
      ...
@@ -128,7 +130,7 @@ public class DialogFragmentPassingData extends DialogFragment {
     }
 }
 ```
-- **Implement the interface in the Activity defining behavior for when the event is triggered**
+* Implement the interface in the `Activity` defining behavior for when the event is triggered
 ``` java
 public class MainActivity extends AppCompatActivity implements PassingDataListener {
     ...
