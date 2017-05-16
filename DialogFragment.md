@@ -30,6 +30,7 @@ public class DialogFragmentPassingData extends DialogFragment{
 }
 ```
 ![AlertDialog](Android/AlertDialog.png)
+
 2. Custom View
  - **An example fragment XML file in res/layout/dialog_fragment_passing_data.xml**
 ```xml
