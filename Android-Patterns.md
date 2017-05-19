@@ -13,6 +13,7 @@ List some programming pattern in Android:
 [Activity instance state - Save and Restore](https://github.com/Tuong-Nguyen/Android/wiki/Activity-instance-state---Save-and-Restore)  
 [Global data with Application Context](https://github.com/Tuong-Nguyen/Android/wiki/Global-data-with-Application-Context)  
 [Fragment - Container communication](https://github.com/Tuong-Nguyen/Android/wiki/Fragment---Container-communication)  
+[Dialog Fragment](https://github.com/Tuong-Nguyen/Android/wiki/How-to-use-DialogFragment)  
 [Working with JSON](https://github.com/Tuong-Nguyen/Android/wiki/Working-with-JSON)   
 [Working with XML](https://github.com/Tuong-Nguyen/Android/wiki/Working-with-XML)  
 [Concurrent Programming - HaMeR](https://github.com/Tuong-Nguyen/Android/wiki/Android-Concurrent-Programming:-HaMeR-framework)  
