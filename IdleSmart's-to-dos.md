@@ -103,16 +103,10 @@ What done on this class are:
    * sendCscDataBlockToGateway
 
 ### MainActivity.java
-* Cleanup. Remove redundant method (they are moving to other class, please double check)
-* Remove unnecessary TODO
 * Refactor:
    * `sendCmdString`, `sendFeatures`, `sendFleet`, `sendVIN`, `sendMaintInfo`, (refactor and move to other class, they are depended on AccessoryControl class only)
    * `Time2MinsSecsStr`, `isInteger`, `toInteger`, move to util class
 * Move all param's methods, functionalities to `Params` class, add current param value list to this.
    * Move MainActivity's `aParam` variable to `Params` class as a property (ex: `currentValues`). `MainActivity` can use this property through `get`, `set` methods
    * `incrParam`, `decrParam`, `incrValue`, `decrValue`, `initializeRunningParams` 
-* Learn how to use [fragment](https://developer.android.com/guide/components/fragments.html) and [dialog fragment](https://developer.android.com/guide/topics/ui/dialogs.html):
-   * Get data from main activity
-   * Pass data for main activity
-* Write wiki how to use dialog fragment
 * Move all dialogs in `MainActivity` to Dialog fragments: `serialDialog`, `maintDialog`, `commDialog`, `passwordDialog`, `alertDialog`
